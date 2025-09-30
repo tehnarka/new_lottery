@@ -21,7 +21,7 @@ An interactive runner (**`test.ml`**) lets you compare methods across multiple c
 opam switch create . ocaml-base-compiler.5.2.1 # or 5.1.x
 opam install dune fmt
 dune build
-dune exec new_lottery.test
+dune exec bin/test.exe
 ```
 
 If the project references a library `new_lottery.common`, make sure it is present in your workspace (as a local library). The `dune` file for the executable expects:
