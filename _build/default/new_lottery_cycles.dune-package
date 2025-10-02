@@ -1,0 +1,70 @@
+(lang dune 3.19)
+(name new_lottery_cycles)
+(version 0.1)
+(sections (lib .) (libexec .))
+(files
+ (lib
+  (META
+   common.cmi
+   common.cmt
+   common.cmx
+   common.ml
+   dune-package
+   lowvalloc_cycle.cmi
+   lowvalloc_cycle.cmt
+   lowvalloc_cycle.cmx
+   lowvalloc_cycle.ml
+   minvalloc_cycle.cmi
+   minvalloc_cycle.cmt
+   minvalloc_cycle.cmx
+   minvalloc_cycle.ml
+   new_lottery.a
+   new_lottery.cma
+   new_lottery.cmxa
+   opam
+   sssa.cmi
+   sssa.cmt
+   sssa.cmx
+   sssa.ml
+   swrr_cycle.cmi
+   swrr_cycle.cmt
+   swrr_cycle.cmx
+   swrr_cycle.ml
+   verify.cmi
+   verify.cmt
+   verify.cmx
+   verify.ml))
+ (libexec (new_lottery.cmxs)))
+(library
+ (name new_lottery_cycles)
+ (kind normal)
+ (archives (byte new_lottery.cma) (native new_lottery.cmxa))
+ (plugins (byte new_lottery.cma) (native new_lottery.cmxs))
+ (native_archives new_lottery.a)
+ (modes byte native)
+ (modules
+  (unwrapped
+   (module
+    (obj_name common)
+    (visibility public)
+    (source (path Common) (impl (path common.ml))))
+   (module
+    (obj_name lowvalloc_cycle)
+    (visibility public)
+    (source (path Lowvalloc_cycle) (impl (path lowvalloc_cycle.ml))))
+   (module
+    (obj_name minvalloc_cycle)
+    (visibility public)
+    (source (path Minvalloc_cycle) (impl (path minvalloc_cycle.ml))))
+   (module
+    (obj_name sssa)
+    (visibility public)
+    (source (path Sssa) (impl (path sssa.ml))))
+   (module
+    (obj_name swrr_cycle)
+    (visibility public)
+    (source (path Swrr_cycle) (impl (path swrr_cycle.ml))))
+   (module
+    (obj_name verify)
+    (visibility public)
+    (source (path Verify) (impl (path verify.ml)))))))

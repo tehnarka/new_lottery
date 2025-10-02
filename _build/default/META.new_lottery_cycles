@@ -1,0 +1,7 @@
+version = "0.1"
+description = ""
+requires = ""
+archive(byte) = "new_lottery.cma"
+archive(native) = "new_lottery.cmxa"
+plugin(byte) = "new_lottery.cma"
+plugin(native) = "new_lottery.cmxs"

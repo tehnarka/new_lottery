@@ -1,0 +1,5 @@
+(library
+ (name new_lottery)
+ (public_name new_lottery)
+ (wrapped false)
+ (modules common sssa minvalloc_cycle lowvalloc_cycle swrr_cycle verify))
